@@ -1,0 +1,252 @@
+{
+  "kind": "build_request",
+  "title": "Business Accounting and Invoice Management App",
+  "projectName": "BizLedger Pro",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Design and apply a cohesive, professional visual theme for the entire app: a clean, modern aesthetic using a deep navy/slate palette with gold/amber accents, sharp typography, card-based layouts, and subtle shadows — evoking a premium accounting tool feel. Apply consistently across all pages and components.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All pages share the same color palette (navy/slate + gold/amber accents)",
+        "Typography is consistent and professional throughout",
+        "Card-based layout is used for data sections",
+        "No visual inconsistencies between pages"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement a Client Management module in the backend to store and manage client records. Each client record must include: full name, company name, email, phone number, billing address (street, city, state, zip, country), and tax ID. Support create, read, update, and delete operations.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "A database to store client contact info, billing addresses, and tax IDs"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend actor exposes createClient, getClient, listClients, updateClient, deleteClient functions",
+        "Client record stores: name, company, email, phone, billing address fields, and tax ID",
+        "Client IDs are unique and auto-generated",
+        "List returns all stored clients"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Build a Client Management page in the frontend with a searchable, sortable list of clients. Allow adding, editing, and deleting clients via a modal form. Display all client fields including tax ID and billing address.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "A database to store client contact info, billing addresses, and tax IDs"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Client list page shows all clients in a table or card grid",
+        "Search filters clients by name, company, or email",
+        "Add/Edit modal form includes all client fields",
+        "Delete action prompts confirmation before removing",
+        "Changes are persisted via backend calls"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement an Invoicing System in the backend. Each invoice must include: auto-incremented invoice number, client ID reference, issue date, due date, list of line items (description, quantity, unit price, line total), subtotal, tax rate (%), tax amount, and grand total. Support statuses: Draft, Sent, Paid, Overdue. Support create, read, update, delete, and list operations.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "generate professional PDF invoices with automated invoice numbering, line items for services/products, and tax calculations"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Invoice numbers are auto-incremented sequentially (e.g., INV-0001)",
+        "Line items store description, quantity, unit price, and computed line total",
+        "Tax amount is computed from tax rate × subtotal",
+        "Grand total = subtotal + tax amount",
+        "Invoice status can be Draft, Sent, Paid, or Overdue",
+        "Backend exposes full CRUD plus status update functions"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Build an Invoicing page in the frontend. Show a list of invoices with invoice number, client name, date, total, and status badge. Allow creating and editing invoices via a form that supports dynamic line item rows (add/remove rows), tax rate input, and auto-calculated totals. Include a 'Print / Save as PDF' action that renders a professional invoice layout using the browser's print dialog.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "generate professional PDF invoices with automated invoice numbering, line items for services/products, and tax calculations"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Invoice list displays all invoices with status badges",
+        "Create/edit form supports dynamic line item rows with quantity × unit price auto-calculation",
+        "Tax rate field auto-calculates tax amount and grand total in real time",
+        "Print action opens browser print dialog with a clean, professional invoice layout showing business info, client info, line items, and totals",
+        "Invoice number is displayed and auto-assigned on creation"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Build a Payment Tracking dashboard in the frontend that displays all invoices grouped or filterable by status: Sent, Paid, and Overdue. Allow the user to update an invoice's status directly from the dashboard (e.g., mark as Paid, mark as Overdue). Show summary counts and totals per status group.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "A dashboard to mark invoices as 'Sent', 'Paid', or 'Overdue'"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dashboard shows invoices filterable by status tabs (All, Sent, Paid, Overdue)",
+        "Each invoice row shows a status dropdown or action buttons to change status",
+        "Summary cards show total count and sum of invoice amounts per status",
+        "Status changes are persisted to the backend immediately"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Implement an Expense Logging module in the backend. Each expense record must include: date, amount, category (e.g., Travel, Supplies, Software, Utilities, Other), description, and an optional receipt file stored as a base64-encoded blob. Support create, read, update, delete, and list by date range or category.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "upload receipts and categorize business expenses (e.g., travel, supplies, software)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Expense record stores date, amount, category, description, and optional receipt blob",
+        "Predefined categories include Travel, Supplies, Software, Utilities, Other",
+        "Backend exposes CRUD and list functions with optional category and date range filters",
+        "Receipt is stored as base64 blob and retrievable"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Build an Expense Logging page in the frontend. Show a filterable, sortable list of expenses by category and date. Allow adding and editing expenses via a form. Support receipt image upload: preview the selected image and encode it for backend storage. Show a running total of expenses.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "upload receipts and categorize business expenses (e.g., travel, supplies, software)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Expense list is filterable by category and date range",
+        "Add/edit form includes date, amount, category selector, description, and receipt upload",
+        "Receipt image preview is shown before saving",
+        "Running total of filtered expenses is displayed",
+        "Expenses are persisted via backend calls"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Implement Financial Reporting queries in the backend. Expose a function that accepts a time period (month or year) and returns: Total Revenue (sum of Paid invoice totals), Total Expenses (sum of all expense amounts), and Net Profit (Revenue − Expenses). Also return per-category expense breakdown.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "simple summary view showing Total Revenue, Total Expenses, and Net Profit for the month/year"
+        ]
+      },
+      "acceptanceCriteria": [
+        "getFinancialReport(period) returns totalRevenue, totalExpenses, netProfit",
+        "Period can be filtered by month (year + month) or full year",
+        "Revenue is computed from invoices with status Paid within the period",
+        "Expenses are summed from expense records within the period",
+        "Response includes per-category expense breakdown array"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Build a Financial Reports page in the frontend with a period selector (month/year toggle and date picker). Display summary cards for Total Revenue, Total Expenses, and Net Profit. Show a bar or pie chart for expense breakdown by category. Highlight Net Profit in green if positive, red if negative.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "simple summary view showing Total Revenue, Total Expenses, and Net Profit for the month/year"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Period selector allows switching between monthly and yearly view",
+        "Summary cards display Total Revenue, Total Expenses, and Net Profit prominently",
+        "Net Profit card is green when positive and red when negative",
+        "Expense breakdown chart visualizes spending by category",
+        "Data refreshes when the period selector changes"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Build a main navigation sidebar or top nav with links to: Dashboard (payment tracking overview), Clients, Invoices, Expenses, and Reports. Include an app logo/name. The active route should be visually highlighted.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Navigation is visible on all app pages",
+        "Links navigate to: Dashboard, Clients, Invoices, Expenses, Reports",
+        "Active link is visually distinguished",
+        "App name or logo is displayed in the nav"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Generate a professional app logo icon for BizLedger Pro: a stylized ledger book with a gold coin or checkmark motif on a navy background.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Logo image is rendered in the navigation",
+        "Image file is served from frontend/public/assets/generated"
+      ]
+    }
+  ],
+  "constraints": [
+    "All data persistence must use the Motoko backend actor — no external databases.",
+    "Receipt uploads must be stored as base64-encoded blobs within the backend actor stable storage.",
+    "PDF generation must use the browser print dialog only — no third-party PDF libraries.",
+    "Do not edit any files under frontend/src/hooks/ or frontend/src/components/ui."
+  ],
+  "nonGoals": [
+    "User authentication or multi-user access control (Internet Identity integration is out of scope for this build).",
+    "Email delivery of invoices to clients.",
+    "Integration with external payment processors (e.g., Stripe).",
+    "Multi-currency support.",
+    "Payroll or employee management features.",
+    "Cloud storage for receipt images."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Stylized ledger book icon with a gold coin and checkmark motif on a deep navy background, flat design style (bizledger-logo.dim_128x128.png)"
+    ],
+    "edits": []
+  }
+}

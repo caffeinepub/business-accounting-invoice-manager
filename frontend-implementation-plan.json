@@ -1,0 +1,175 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "BizLedger Pro - Business Accounting and Invoice Management App Frontend",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Design and apply a cohesive, professional visual theme with navy/slate palette, gold/amber accents, sharp typography, card-based layouts, and subtle shadows across all pages and components",
+      "acceptanceCriteria": [
+        "All pages share the same color palette (navy/slate + gold/amber accents)",
+        "Typography is consistent and professional throughout",
+        "Card-based layout is used for data sections",
+        "No visual inconsistencies between pages"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend the Tailwind theme to define custom colors for the navy/slate palette (primary, secondary shades) and gold/amber accent colors. Add custom font families for professional typography and custom shadow utilities for card elevation."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Apply global base styles using the defined color palette: set navy background and light text defaults, define heading font weights and sizes, establish card base styles with subtle shadows and rounded corners, and set link/button accent colors using gold/amber."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Build a Client Management page with searchable, sortable client list and add/edit/delete functionality via modal form, displaying all client fields including tax ID and billing address",
+      "acceptanceCriteria": [
+        "Client list page shows all clients in a table or card grid",
+        "Search filters clients by name, company, or email",
+        "Add/Edit modal form includes all client fields",
+        "Delete action prompts confirmation before removing",
+        "Changes are persisted via backend calls"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Clients.tsx",
+          "operation": "create",
+          "description": "Create the Clients page component. Fetch and display all clients using the backend listClients function. Implement search filtering by name, company, or email. Render clients in a card grid or table layout. Include action buttons to open add/edit modal and delete with confirmation dialog. Persist changes via createClient, updateClient, and deleteClient backend calls."
+        },
+        {
+          "path": "frontend/src/components/ClientForm.tsx",
+          "operation": "create",
+          "description": "Create a ClientForm component for the add/edit modal. Include form fields for fullName, companyName, email, phone, billingAddress (street, city, state, zip, country), and taxId. Use controlled inputs with validation. Handle form submission to create or update client records. Use shadcn/ui Dialog and Form components for the modal structure."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Build an Invoicing page with invoice list and create/edit form supporting dynamic line items, tax rate input, auto-calculated totals, and browser print dialog for PDF generation",
+      "acceptanceCriteria": [
+        "Invoice list displays all invoices with status badges",
+        "Create/edit form supports dynamic line item rows with quantity × unit price auto-calculation",
+        "Tax rate field auto-calculates tax amount and grand total in real time",
+        "Print action opens browser print dialog with a clean, professional invoice layout showing business info, client info, line items, and totals",
+        "Invoice number is displayed and auto-assigned on creation"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Invoices.tsx",
+          "operation": "create",
+          "description": "Create the Invoices page component. Fetch and display all invoices with invoice number, client name, date, total, and status badge. Include buttons to create new invoice and edit existing invoices. Integrate the InvoiceForm component for create/edit actions."
+        },
+        {
+          "path": "frontend/src/components/InvoiceForm.tsx",
+          "operation": "create",
+          "description": "Create an InvoiceForm component with fields for clientId (dropdown), issueDate, dueDate, dynamic line item rows (description, quantity, unitPrice with auto-calculated lineTotal), and taxRate. Implement add/remove line item row functionality. Auto-calculate subtotal, taxAmount, and grandTotal in real time as line items or tax rate change. Submit via createInvoice or updateInvoice backend functions."
+        },
+        {
+          "path": "frontend/src/components/InvoicePrintView.tsx",
+          "operation": "create",
+          "description": "Create an InvoicePrintView component that renders a professional invoice layout optimized for printing. Include business info header, client billing details, invoice number and dates, line items table with totals, subtotal/tax/grand total summary. Add print-specific CSS using @media print to hide navigation and format content. Trigger via window.print() when Print/PDF action is clicked."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Build a Payment Tracking dashboard displaying invoices grouped/filterable by status with inline status updates and summary counts per status group",
+      "acceptanceCriteria": [
+        "Dashboard shows invoices filterable by status tabs (All, Sent, Paid, Overdue)",
+        "Each invoice row shows a status dropdown or action buttons to change status",
+        "Summary cards show total count and sum of invoice amounts per status",
+        "Status changes are persisted to the backend immediately"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Dashboard.tsx",
+          "operation": "create",
+          "description": "Create the Dashboard page component. Fetch all invoices and display summary cards showing total count and sum per status (Sent, Paid, Overdue). Implement status filter tabs (All, Sent, Paid, Overdue). Display filtered invoice list with inline status dropdown or action buttons for each invoice. Persist status changes via updateInvoice backend function and refresh data immediately."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Build an Expense Logging page with filterable/sortable expense list, add/edit form with receipt image upload and preview, and running total display",
+      "acceptanceCriteria": [
+        "Expense list is filterable by category and date range",
+        "Add/edit form includes date, amount, category selector, description, and receipt upload",
+        "Receipt image preview is shown before saving",
+        "Running total of filtered expenses is displayed",
+        "Expenses are persisted via backend calls"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Expenses.tsx",
+          "operation": "create",
+          "description": "Create the Expenses page component. Fetch and display all expenses in a filterable, sortable list. Implement filters for category and date range. Display running total of filtered expenses. Include buttons to add new expense and edit existing expenses. Integrate the ExpenseForm component for create/edit actions."
+        },
+        {
+          "path": "frontend/src/components/ExpenseForm.tsx",
+          "operation": "create",
+          "description": "Create an ExpenseForm component with fields for date, amount, category (dropdown with Travel, Supplies, Software, Utilities, Other), description, and receipt file upload. Implement file input that previews selected image before saving. Encode receipt as base64 Uint8Array for backend storage. Submit via createExpense or updateExpense backend functions."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Build a Financial Reports page with period selector, summary cards for Total Revenue/Expenses/Net Profit, and expense breakdown chart with conditional Net Profit color highlighting",
+      "acceptanceCriteria": [
+        "Period selector allows switching between monthly and yearly view",
+        "Summary cards display Total Revenue, Total Expenses, and Net Profit prominently",
+        "Net Profit card is green when positive and red when negative",
+        "Expense breakdown chart visualizes spending by category",
+        "Data refreshes when the period selector changes"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Reports.tsx",
+          "operation": "create",
+          "description": "Create the Reports page component. Implement period selector with month/year toggle and date picker. Fetch financial report data via getFinancialReport backend function for the selected period. Display summary cards for Total Revenue, Total Expenses, and Net Profit (green if positive, red if negative). Render expense breakdown by category using a bar or pie chart component. Refresh data when period changes."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Build main navigation with links to Dashboard, Clients, Invoices, Expenses, and Reports, including app logo and active route highlighting",
+      "acceptanceCriteria": [
+        "Navigation is visible on all app pages",
+        "Links navigate to: Dashboard, Clients, Invoices, Expenses, Reports",
+        "Active link is visually distinguished",
+        "App name or logo is displayed in the nav"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Navigation.tsx",
+          "operation": "create",
+          "description": "Create a Navigation component (sidebar or top nav) with links to Dashboard, Clients, Invoices, Expenses, and Reports. Display the app logo (frontend/public/assets/generated/bizledger-logo.dim_128x128.png) and app name. Highlight the active route using React Router's NavLink activeClassName. Apply the navy/gold theme styling consistently."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Integrate the Navigation component into the App layout so it appears on all pages. Set up React Router routes for Dashboard (/), Clients (/clients), Invoices (/invoices), Expenses (/expenses), and Reports (/reports). Ensure Navigation is rendered outside the route switch so it persists across all views."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Generate and integrate a professional app logo icon for BizLedger Pro featuring a stylized ledger book with gold coin/checkmark motif on navy background",
+      "acceptanceCriteria": [
+        "Logo image is rendered in the navigation",
+        "Image file is served from frontend/public/assets/generated"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Navigation.tsx",
+          "operation": "modify",
+          "description": "Reference the generated logo image at frontend/public/assets/generated/bizledger-logo.dim_128x128.png in the Navigation component. Display the logo with appropriate sizing (e.g., 32x32 or 48x48 pixels) at the top of the navigation alongside the app name 'BizLedger Pro'."
+        }
+      ]
+    }
+  ]
+}

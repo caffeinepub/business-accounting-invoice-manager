@@ -1,0 +1,9 @@
+{
+  "frontend/src/lib/types.ts": "Local TypeScript type definitions for data structures not exported by the backend interface, specifically the `Expense` interface with id, date, amount, category, description, and optional receipt fields.",
+  "frontend/src/App.tsx": "Main application component that sets up TanStack Router with a root layout (Navigation + Outlet + Footer + Toaster) and defines routes for Dashboard, Clients, Invoices, Expenses, and Reports pages.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations (clients, invoices, expenses) plus localStorage helpers for persisting and retrieving full data records; imports `Expense` from the local types file instead of backend.",
+  "frontend/src/lib/store.ts": "Local CRUD store functions for clients, invoices, and expenses that read/write to localStorage via the useQueries helpers; imports `Expense` from the local types file.",
+  "frontend/src/components/ExpenseForm.tsx": "Modal form component for creating and editing expense records with fields for amount, date, category, description, and receipt image upload with preview; fixes the Blob constructor type error by copying the receipt Uint8Array into a fresh instance backed by a plain ArrayBuffer before passing it to the Blob constructor.",
+  "frontend/src/pages/Expenses.tsx": "Expenses page with filterable/sortable expense list by category and date range, running total display, add/edit/delete functionality, and receipt preview; imports `Expense` from the local types file.",
+  "frontend/src/pages/Reports.tsx": "Financial Reports page with monthly/yearly period selector, summary cards for Revenue/Expenses/Net Profit (green/red conditional), pie chart for expense category breakdown, and bar chart for yearly monthly trend."
+}

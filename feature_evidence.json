@@ -1,0 +1,155 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-design-and-apply-a-cohesive-professional-visual-theme-for-the-entire-app-a-clean-modern-aesthetic-using-a-deep-navy-slate-palette-with-gold-amber-accents-sharp-typography-card-based-layouts-and-subtle-shadows-evoking-a-premium-accounting-tool-feel-apply-consistently-across-all-pages-and-components",
+      "featureTitle": "Design and apply a cohesive, professional visual theme for the entire app: a clean, modern aesthetic using a deep navy/slate palette with gold/amber accents, sharp typography, card-based layouts, and subtle shadows — evoking a premium accounting tool feel. Apply consistently across all pages and components.",
+      "files": [
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-client-management-page-in-the-frontend-with-a-searchable-sortable-list-of-clients-allow-adding-editing-and-deleting-clients-via-a-modal-form-display-all-client-fields-including-tax-id-and-billing-address",
+      "featureTitle": "Build a Client Management page in the frontend with a searchable, sortable list of clients. Allow adding, editing, and deleting clients via a modal form. Display all client fields including tax ID and billing address.",
+      "files": [
+        "frontend/src/components/ClientForm.tsx",
+        "frontend/src/pages/Clients.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-an-invoicing-page-in-the-frontend-show-a-list-of-invoices-with-invoice-number-client-name-date-total-and-status-badge-allow-creating-and-editing-invoices-via-a-form-that-supports-dynamic-line-item-rows-add-remove-rows-tax-rate-input-and-auto-calculated-totals-include-a-print-save-as-pdf-action-that-renders-a-professional-invoice-layout-using-the-browser-s-print-dialog",
+      "featureTitle": "Build an Invoicing page in the frontend. Show a list of invoices with invoice number, client name, date, total, and status badge. Allow creating and editing invoices via a form that supports dynamic line item rows (add/remove rows), tax rate input, and auto-calculated totals. Include a 'Print / Save as PDF' action that renders a professional invoice layout using the browser's print dialog.",
+      "files": [
+        "frontend/src/components/InvoiceForm.tsx",
+        "frontend/src/components/InvoicePrintView.tsx",
+        "frontend/src/pages/Invoices.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-payment-tracking-dashboard-in-the-frontend-that-displays-all-invoices-grouped-or-filterable-by-status-sent-paid-and-overdue-allow-the-user-to-update-an-invoice-s-status-directly-from-the-dashboard-e-g-mark-as-paid-mark-as-overdue-show-summary-counts-and-totals-per-status-group",
+      "featureTitle": "Build a Payment Tracking dashboard in the frontend that displays all invoices grouped or filterable by status: Sent, Paid, and Overdue. Allow the user to update an invoice's status directly from the dashboard (e.g., mark as Paid, mark as Overdue). Show summary counts and totals per status group.",
+      "files": [
+        "frontend/src/pages/Dashboard.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-an-expense-logging-page-in-the-frontend-show-a-filterable-sortable-list-of-expenses-by-category-and-date-allow-adding-and-editing-expenses-via-a-form-support-receipt-image-upload-preview-the-selected-image-and-encode-it-for-backend-storage-show-a-running-total-of-expenses",
+      "featureTitle": "Build an Expense Logging page in the frontend. Show a filterable, sortable list of expenses by category and date. Allow adding and editing expenses via a form. Support receipt image upload: preview the selected image and encode it for backend storage. Show a running total of expenses.",
+      "files": [
+        "frontend/src/components/ExpenseForm.tsx",
+        "frontend/src/pages/Expenses.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-financial-reports-page-in-the-frontend-with-a-period-selector-month-year-toggle-and-date-picker-display-summary-cards-for-total-revenue-total-expenses-and-net-profit-show-a-bar-or-pie-chart-for-expense-breakdown-by-category-highlight-net-profit-in-green-if-positive-red-if-negative",
+      "featureTitle": "Build a Financial Reports page in the frontend with a period selector (month/year toggle and date picker). Display summary cards for Total Revenue, Total Expenses, and Net Profit. Show a bar or pie chart for expense breakdown by category. Highlight Net Profit in green if positive, red if negative.",
+      "files": [
+        "frontend/src/pages/Reports.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-main-navigation-sidebar-or-top-nav-with-links-to-dashboard-payment-tracking-overview-clients-invoices-expenses-and-reports-include-an-app-logo-name-the-active-route-should-be-visually-highlighted",
+      "featureTitle": "Build a main navigation sidebar or top nav with links to: Dashboard (payment tracking overview), Clients, Invoices, Expenses, and Reports. Include an app logo/name. The active route should be visually highlighted.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Navigation.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-generate-a-professional-app-logo-icon-for-bizledger-pro-a-stylized-ledger-book-with-a-gold-coin-or-checkmark-motif-on-a-navy-background",
+      "featureTitle": "Generate a professional app logo icon for BizLedger Pro: a stylized ledger book with a gold coin or checkmark motif on a navy background.",
+      "files": [
+        "frontend/src/components/Navigation.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-24T19:43:29.075Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 12,
+    "implemented": 8,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Design and apply a cohesive, professional visual theme for the entire app: a clean, modern aesthetic using a deep navy/slate palette with gold/amber accents, sharp typography, card-based layouts, and subtle shadows — evoking a premium accounting tool feel. Apply consistently across all pages and components.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/tailwind.config.js",
+          "frontend/src/index.css"
+        ],
+        "matchedFiles": [
+          "frontend/tailwind.config.js",
+          "frontend/src/index.css"
+        ]
+      },
+      {
+        "id": "REQ-10",
+        "summary": "Build a Financial Reports page in the frontend with a period selector (month/year toggle and date picker). Display summary cards for Total Revenue, Total Expenses, and Net Profit. Show a bar or pie chart for expense breakdown by category. Highlight Net Profit in green if positive, red if negative.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/Reports.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/Reports.tsx"
+        ]
+      },
+      {
+        "id": "REQ-11",
+        "summary": "Build a main navigation sidebar or top nav with links to: Dashboard (payment tracking overview), Clients, Invoices, Expenses, and Reports. Include an app logo/name. The active route should be visually highlighted.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/Navigation.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/Navigation.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-12",
+        "summary": "Generate a professional app logo icon for BizLedger Pro: a stylized ledger book with a gold coin or checkmark motif on a navy background.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/Navigation.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/Navigation.tsx"
+        ]
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Implement a Client Management module in the backend to store and manage client records. Each client record must include: full name, company name, email, phone number, billing address (street, city, state, zip, country), and tax ID. Support create, read, update, and delete operations.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Build a Client Management page in the frontend with a searchable, sortable list of clients. Allow adding, editing, and deleting clients via a modal form. Display all client fields including tax ID and billing address.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/Clients.tsx",
+          "frontend/src/components/ClientForm.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/Clients.tsx",
+          "frontend/src/components/ClientForm.tsx"
+        ]
+      },
+      {
+        "id": "REQ-4",
+        "summary": "Implement an Invoicing System in the backend. Each invoice must include: auto-incremented invoice number, client ID reference, issue date, due date, list of line items (description, quantity, unit price, line total), subtotal, tax rate (%), tax amount, and grand total. Support statuses: Draft, Sent, Paid, Overdue. Support create, read, update, delete, and list operations.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-5",
+        "summary": "Build an Invoicing page in the frontend. Show a list of invoices with invoice number, client name, date, total, and status badge. Allow creating and editing invoices via a form that supports dynamic line item rows (add/remove rows), tax rate input, and auto-calculated totals. Include a 'Print / Save as PDF' action that renders a professional invoice layout using the browser's print dialog.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/Invoices.tsx",
+          "frontend/src/components/InvoiceForm.tsx",
+          "frontend/src/components/InvoicePrintView.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/Invoices.tsx",
+          "frontend/src/components/InvoiceForm.tsx",
+          "frontend/src/components/InvoicePrintView.tsx"
+        ]
+      },
+      {
+        "id": "REQ-6",
+        "summary": "Build a Payment Tracking dashboard in the frontend that displays all invoices grouped or filterable by status: Sent, Paid, and Overdue. Allow the user to update an invoice's status directly from the dashboard (e.g., mark as Paid, mark as Overdue). Show summary counts and totals per status group.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/Dashboard.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/Dashboard.tsx"
+        ]
+      },
+      {
+        "id": "REQ-7",
+        "summary": "Implement an Expense Logging module in the backend. Each expense record must include: date, amount, category (e.g., Travel, Supplies, Software, Utilities, Other), description, and an optional receipt file stored as a base64-encoded blob. Support create, read, update, delete, and list by date range or category.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-8",
+        "summary": "Build an Expense Logging page in the frontend. Show a filterable, sortable list of expenses by category and date. Allow adding and editing expenses via a form. Support receipt image upload: preview the selected image and encode it for backend storage. Show a running total of expenses.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/Expenses.tsx",
+          "frontend/src/components/ExpenseForm.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/Expenses.tsx",
+          "frontend/src/components/ExpenseForm.tsx"
+        ]
+      },
+      {
+        "id": "REQ-9",
+        "summary": "Implement Financial Reporting queries in the backend. Expose a function that accepts a time period (month or year) and returns: Total Revenue (sum of Paid invoice totals), Total Expenses (sum of all expense amounts), and Net Profit (Revenue − Expenses). Also return per-category expense breakdown.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "build-request.json",
+    "build-template/Dockerfile",
+    "build-template/LICENSE",
+    "build-template/README.md",
+    "build-template/deploy.sh",
+    "build-template/icp.yaml",
+    "build-template/package.json",
+    "build-template/pnpm-lock.yaml",
+    "build-template/pnpm-workspace.yaml",
+    "build-template/scripts/prune-unused-images.js",
+    "build-template/scripts/resize-images.js",
+    "build-template/src/backend/canister.yaml",
+    "build-template/src/backend/system-idl/aaaaa-aa.did",
+    "build-template/src/frontend/canister.yaml",
+    "build-template/src/frontend/components.json",
+    "build-template/src/frontend/env.json",
+    "build-template/src/frontend/eslint-rules/no-bigint-in-query-keys.js",
+    "build-template/src/frontend/eslint-rules/require-internet-identity-provider.js",
+    "build-template/src/frontend/eslint.config.js",
+    "build-template/src/frontend/package.json",
+    "build-template/src/frontend/postcss.config.js",
+    "build-template/src/frontend/src/components/ui/accordion.tsx",
+    "build-template/src/frontend/src/components/ui/alert-dialog.tsx",
+    "build-template/src/frontend/src/components/ui/alert.tsx",
+    "build-template/src/frontend/src/components/ui/aspect-ratio.tsx",
+    "build-template/src/frontend/src/components/ui/avatar.tsx",
+    "build-template/src/frontend/src/components/ui/badge.tsx",
+    "build-template/src/frontend/src/components/ui/breadcrumb.tsx",
+    "build-template/src/frontend/src/components/ui/button.tsx",
+    "build-template/src/frontend/src/components/ui/calendar.tsx",
+    "build-template/src/frontend/src/components/ui/card.tsx",
+    "build-template/src/frontend/src/components/ui/carousel.tsx",
+    "build-template/src/frontend/src/components/ui/chart.tsx",
+    "build-template/src/frontend/src/components/ui/checkbox.tsx",
+    "build-template/src/frontend/src/components/ui/collapsible.tsx",
+    "build-template/src/frontend/src/components/ui/command.tsx",
+    "build-template/src/frontend/src/components/ui/context-menu.tsx",
+    "build-template/src/frontend/src/components/ui/dialog.tsx",
+    "build-template/src/frontend/src/components/ui/drawer.tsx",
+    "build-template/src/frontend/src/components/ui/dropdown-menu.tsx",
+    "build-template/src/frontend/src/components/ui/form.tsx",
+    "build-template/src/frontend/src/components/ui/hover-card.tsx",
+    "build-template/src/frontend/src/components/ui/input-otp.tsx",
+    "build-template/src/frontend/src/components/ui/input.tsx",
+    "build-template/src/frontend/src/components/ui/label.tsx",
+    "build-template/src/frontend/src/components/ui/menubar.tsx",
+    "build-template/src/frontend/src/components/ui/navigation-menu.tsx",
+    "build-template/src/frontend/src/components/ui/pagination.tsx",
+    "build-template/src/frontend/src/components/ui/popover.tsx",
+    "build-template/src/frontend/src/components/ui/progress.tsx",
+    "build-template/src/frontend/src/components/ui/radio-group.tsx",
+    "build-template/src/frontend/src/components/ui/resizable.tsx",
+    "build-template/src/frontend/src/components/ui/scroll-area.tsx",
+    "build-template/src/frontend/src/components/ui/select.tsx",
+    "build-template/src/frontend/src/components/ui/separator.tsx",
+    "build-template/src/frontend/src/components/ui/sheet.tsx",
+    "build-template/src/frontend/src/components/ui/sidebar.tsx",
+    "build-template/src/frontend/src/components/ui/skeleton.tsx",
+    "build-template/src/frontend/src/components/ui/slider.tsx",
+    "build-template/src/frontend/src/components/ui/sonner.tsx",
+    "build-template/src/frontend/src/components/ui/switch.tsx",
+    "build-template/src/frontend/src/components/ui/table.tsx",
+    "build-template/src/frontend/src/components/ui/tabs.tsx",
+    "build-template/src/frontend/src/components/ui/textarea.tsx",
+    "build-template/src/frontend/src/components/ui/toggle-group.tsx",
+    "build-template/src/frontend/src/components/ui/toggle.tsx",
+    "build-template/src/frontend/src/components/ui/tooltip.tsx",
+    "build-template/src/frontend/src/hooks/use-mobile.tsx",
+    "build-template/src/frontend/src/lib/utils.ts",
+    "build-template/src/frontend/tsconfig.json",
+    "build-template/src/frontend/vite.config.js",
+    "build-template/tsconfig.json",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/public/assets/generated/bizledger-logo.dim_128x128.png",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/ClientForm.tsx",
+    "frontend/src/components/ExpenseForm.tsx",
+    "frontend/src/components/InvoiceForm.tsx",
+    "frontend/src/components/InvoicePrintView.tsx",
+    "frontend/src/components/Navigation.tsx",
+    "frontend/src/config.ts",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/store.ts",
+    "frontend/src/lib/types.ts",
+    "frontend/src/lib/utils.ts",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/Clients.tsx",
+    "frontend/src/pages/Dashboard.tsx",
+    "frontend/src/pages/Expenses.tsx",
+    "frontend/src/pages/Invoices.tsx",
+    "frontend/src/pages/Reports.tsx",
+    "frontend/src/ui-summary.json",
+    "frontend/src/utils/StorageClient.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

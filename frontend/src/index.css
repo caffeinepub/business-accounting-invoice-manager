@@ -1,0 +1,179 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Navy/Slate palette */
+    --background: 0.97 0.008 240;
+    --foreground: 0.18 0.025 255;
+
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.025 255;
+
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.025 255;
+
+    /* Navy primary */
+    --primary: 0.26 0.065 255;
+    --primary-foreground: 0.98 0 0;
+
+    /* Slate secondary */
+    --secondary: 0.93 0.012 240;
+    --secondary-foreground: 0.26 0.065 255;
+
+    --muted: 0.93 0.012 240;
+    --muted-foreground: 0.52 0.025 255;
+
+    /* Gold accent */
+    --accent: 0.82 0.12 85;
+    --accent-foreground: 0.18 0.025 255;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.88 0.015 240;
+    --input: 0.88 0.015 240;
+    --ring: 0.26 0.065 255;
+
+    /* Chart colors */
+    --chart-1: 0.82 0.12 85;
+    --chart-2: 0.55 0.18 255;
+    --chart-3: 0.65 0.15 160;
+    --chart-4: 0.72 0.18 30;
+    --chart-5: 0.60 0.20 300;
+
+    /* Sidebar */
+    --sidebar: 0.20 0.055 255;
+    --sidebar-foreground: 0.92 0.01 240;
+    --sidebar-primary: 0.82 0.12 85;
+    --sidebar-primary-foreground: 0.18 0.025 255;
+    --sidebar-accent: 0.28 0.065 255;
+    --sidebar-accent-foreground: 0.92 0.01 240;
+    --sidebar-border: 0.30 0.055 255;
+    --sidebar-ring: 0.82 0.12 85;
+
+    /* Custom tokens */
+    --gold: 0.82 0.12 85;
+    --gold-light: 0.90 0.10 85;
+    --navy: 0.20 0.055 255;
+    --navy-light: 0.28 0.065 255;
+    --success: 0.62 0.17 145;
+    --success-foreground: 0.98 0 0;
+    --warning: 0.75 0.15 60;
+    --warning-foreground: 0.18 0.025 255;
+  }
+
+  .dark {
+    --background: 0.14 0.03 255;
+    --foreground: 0.92 0.01 240;
+
+    --card: 0.18 0.04 255;
+    --card-foreground: 0.92 0.01 240;
+
+    --popover: 0.20 0.05 255;
+    --popover-foreground: 0.92 0.01 240;
+
+    --primary: 0.82 0.12 85;
+    --primary-foreground: 0.18 0.025 255;
+
+    --secondary: 0.24 0.05 255;
+    --secondary-foreground: 0.92 0.01 240;
+
+    --muted: 0.24 0.05 255;
+    --muted-foreground: 0.62 0.025 255;
+
+    --accent: 0.82 0.12 85;
+    --accent-foreground: 0.18 0.025 255;
+
+    --destructive: 0.704 0.191 22.216;
+    --destructive-foreground: 0.205 0 0;
+
+    --border: 1 0 0 / 10%;
+    --input: 1 0 0 / 15%;
+    --ring: 0.82 0.12 85;
+
+    --chart-1: 0.82 0.12 85;
+    --chart-2: 0.65 0.18 255;
+    --chart-3: 0.65 0.15 160;
+    --chart-4: 0.72 0.18 30;
+    --chart-5: 0.60 0.20 300;
+
+    --sidebar: 0.14 0.03 255;
+    --sidebar-foreground: 0.92 0.01 240;
+    --sidebar-primary: 0.82 0.12 85;
+    --sidebar-primary-foreground: 0.18 0.025 255;
+    --sidebar-accent: 0.20 0.05 255;
+    --sidebar-accent-foreground: 0.92 0.01 240;
+    --sidebar-border: 1 0 0 / 10%;
+    --sidebar-ring: 0.82 0.12 85;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Playfair Display', serif;
+  }
+  .font-sans {
+    font-family: 'Inter', sans-serif;
+  }
+  .text-gold {
+    color: oklch(var(--gold));
+  }
+  .bg-gold {
+    background-color: oklch(var(--gold));
+  }
+  .bg-navy {
+    background-color: oklch(var(--navy));
+  }
+  .text-navy {
+    color: oklch(var(--navy));
+  }
+  .border-gold {
+    border-color: oklch(var(--gold));
+  }
+  .text-success {
+    color: oklch(var(--success));
+  }
+  .bg-success {
+    background-color: oklch(var(--success));
+  }
+  .text-warning {
+    color: oklch(var(--warning));
+  }
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+  }
+}
+
+.print-only {
+  display: none;
+}

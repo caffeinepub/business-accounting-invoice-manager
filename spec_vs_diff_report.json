@@ -1,0 +1,106 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-24T19:43:29.071Z",
+  "summary": "The diff implements most of the required features including backend actor with client/invoice/expense management, frontend pages for all modules, navigation, visual theming, and print functionality. However, several backend requirements are only partially or incorrectly implemented: list/update/delete operations rely on localStorage workarounds instead of true backend actor calls, the backend listClients/listInvoices/listExpenses and updateClient/deleteClient/updateInvoice/deleteInvoice/updateExpense/deleteExpense functions are either absent or not wired up from frontend queries, the getFinancialReport backend function is not called from frontend (reports use local data), and the receipt is stored as Uint8Array bytes rather than base64-encoded blob as specified.",
+  "missing_requirements": [
+    {
+      "id": "REQ-2",
+      "requirement": "Backend exposes listClients, updateClient, deleteClient functions; changes persisted via backend calls",
+      "reason": "The useUpdateClient mutation comments 'Backend doesn't have updateClient; handled locally'. useDeleteClient and useListClients return empty arrays or operate only on localStorage, not the backend actor.",
+      "evidence": [
+        "frontend/src/hooks/useQueries.ts",
+        "frontend/src/lib/store.ts"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "requirement": "Backend exposes full CRUD plus status update functions for invoices (listInvoices, updateInvoice, deleteInvoice, updateInvoiceStatus)",
+      "reason": "useListInvoices returns an empty array without calling the actor, useUpdateInvoice and useDeleteInvoice appear to operate on local storage only, not persisted to backend.",
+      "evidence": [
+        "frontend/src/hooks/useQueries.ts",
+        "frontend/src/lib/store.ts"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "requirement": "Receipt stored as base64-encoded blob; backend exposes list, update, delete for expenses with category and date range filters",
+      "reason": "Receipt is handled as Uint8Array bytes (binary), not base64-encoded blob as specified. useListExpenses returns empty array without actor call; update/delete operate locally only.",
+      "evidence": [
+        "frontend/src/components/ExpenseForm.tsx",
+        "frontend/src/hooks/useQueries.ts",
+        "frontend/src/lib/types.ts"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "requirement": "getFinancialReport(period) backend function called from frontend returning totalRevenue, totalExpenses, netProfit with per-category breakdown",
+      "reason": "The Reports page computes all financial data locally from localStorage (getAllInvoices/getAllExpenses) without calling the backend getFinancialReport function.",
+      "evidence": [
+        "frontend/src/pages/Reports.tsx",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "requirement": "Logo image file served from frontend/public/assets/generated (bizledger-logo.dim_128x128.png)",
+      "reason": "The Navigation references /assets/generated/bizledger-logo.dim_128x128.png but no image file appears in the added files list. The diff notes 6 added files were omitted due to limits so this cannot be confirmed from available evidence.",
+      "evidence": [
+        "frontend/src/components/Navigation.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Local localStorage-based data store used as primary persistence layer instead of backend actor stable storage",
+      "reason": "The build request explicitly states all data persistence must use the Motoko backend actor with no external databases. The implementation uses localStorage via getStoredClients/setStoredClients etc. as the primary CRUD layer.",
+      "evidence": [
+        "frontend/src/lib/store.ts",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "description": "Monthly trend bar chart in Reports page showing revenue vs expenses across all 12 months of the selected year",
+      "reason": "The spec asks for a bar or pie chart for expense breakdown by category only. A monthly trend chart with revenue and expenses comparison was not requested.",
+      "evidence": [
+        "frontend/src/pages/Reports.tsx"
+      ]
+    },
+    {
+      "description": "Draft status tab added to the Payment Tracking Dashboard",
+      "reason": "REQ-6 specifies the dashboard should be filterable by Sent, Paid, and Overdue statuses only. A Draft tab was added beyond what was requested.",
+      "evidence": [
+        "frontend/src/pages/Dashboard.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.72,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/ClientForm.tsx",
+    "frontend/src/components/ExpenseForm.tsx",
+    "frontend/src/components/InvoiceForm.tsx",
+    "frontend/src/components/InvoicePrintView.tsx",
+    "frontend/src/components/Navigation.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/store.ts",
+    "frontend/src/lib/types.ts",
+    "frontend/src/lib/utils.ts",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/Clients.tsx",
+    "frontend/src/pages/Dashboard.tsx",
+    "frontend/src/pages/Expenses.tsx",
+    "frontend/src/pages/Invoices.tsx",
+    "frontend/src/pages/Reports.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}
